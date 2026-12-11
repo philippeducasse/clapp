@@ -54,7 +54,26 @@ class TestMistralClientInit:
         mock_client.beta.agents.create.assert_called_once()
         call_kwargs = mock_client.beta.agents.create.call_args[1]
         assert call_kwargs["name"] == "Websearch Agent"
-        assert call_kwargs["model"] == "mistral-medium-2508"
+        assert call_kwargs["model"] == "mistral-medium-latest"
+
+    @patch.dict(
+        "os.environ",
+        {
+            "MISTRAL_API_KEY": "test_key",
+            "MISTRAL_DEFAULT_MODEL": "mistral-small",
+            "MISTRAL_SEARCH_AGENT_MODEL": "mistral-medium-3.5",
+        },
+    )
+    @patch("services.mistral_service.Mistral")
+    def test_search_agent_model_from_env(self, mock_mistral_class):
+        """The search agent model can be overridden via MISTRAL_SEARCH_AGENT_MODEL."""
+        mock_client = MagicMock()
+        mock_mistral_class.return_value = mock_client
+        mock_client.beta.agents.create.return_value = MagicMock(id="agent123")
+
+        assert MistralClient().search_agent_id == "agent123"
+        call_kwargs = mock_client.beta.agents.create.call_args[1]
+        assert call_kwargs["model"] == "mistral-medium-3.5"
 
     @patch.dict(
         "os.environ",

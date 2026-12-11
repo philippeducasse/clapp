@@ -38,7 +38,7 @@ class MistralClient:
 
     def _create_search_agent(self) -> str:
         agent = self.client.beta.agents.create(
-            model="mistral-medium-2508",
+            model=os.getenv("MISTRAL_SEARCH_AGENT_MODEL", "mistral-medium-latest"),
             description="Agent able to search information regarding circus and street festivals over the web",
             name="Websearch Agent",
             instructions="You have the ability to perform web searches with `web_search` to find up-to-date information.",
