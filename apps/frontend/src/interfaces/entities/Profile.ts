@@ -19,6 +19,8 @@ export interface Profile {
   firstName?: string;
   lastName?: string;
   companyName?: string;
+  vatId?: string;
+  taxNumber?: string;
   personalWebsite?: string;
   location?: string;
   nationality?: string;

@@ -72,6 +72,8 @@ class Profile(AbstractUser):
     tiktok_profile = models.URLField(blank=True)
     youtube_profile = models.URLField(blank=True)
     phone = PhoneNumberField(blank=True, null=True)
+    vat_id = models.CharField(max_length=50, blank=True)
+    tax_number = models.CharField(max_length=50, blank=True)
 
     # email settings
     email_host = models.CharField(max_length=255, blank=True)

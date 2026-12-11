@@ -34,6 +34,17 @@ export const getProfileFormFields = (): ControlledFormElement[] => {
       helpText: "Company or organization name",
     },
     {
+      label: "VAT ID Number",
+      fieldName: "vatId",
+      type: ControlledFormElementType.TEXT,
+      helpText: "VAT identification number (e.g. DE123456789)",
+    },
+    {
+      label: "Tax Number",
+      fieldName: "taxNumber",
+      type: ControlledFormElementType.TEXT,
+    },
+    {
       label: "Location",
       fieldName: "location",
       type: ControlledFormElementType.TEXT,

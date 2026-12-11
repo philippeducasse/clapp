@@ -10,6 +10,8 @@ export const getBasicProfileInfo = (profile: Profile): SectionCellProps[] => {
     { title: "First name", value: profile.firstName },
     { title: "Last name", value: profile.lastName },
     { title: "Company name", value: profile.companyName },
+    { title: "VAT ID number", value: profile.vatId },
+    { title: "Tax number", value: profile.taxNumber },
     { title: "Location", value: profile.location },
     { title: "Nationality", value: profile.nationality },
     {

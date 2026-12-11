@@ -31,6 +31,8 @@ class CustomUserAdmin(UserAdmin):
                     "tiktok_profile",
                     "youtube_profile",
                     "phone",
+                    "vat_id",
+                    "tax_number",
                 )
             },
         ),
